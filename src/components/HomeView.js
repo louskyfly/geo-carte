@@ -4,6 +4,18 @@ import { confirmDialog, promptDialog, toast } from '../ui/dialog.js'
 import { showMenu } from '../ui/menu.js'
 import { formatDate, formatRelative } from '../utils/format.js'
 import { exportGeoCarte } from '../services/ExportService.js'
+import { isTeacherAuthed, getStudentSession, findClass } from '../class/ClassService.js'
+
+function roleLabel() {
+  if (isTeacherAuthed()) return '\u{1F469}\u200D\u{1F4BB} Espace Prof'
+  const session = getStudentSession()
+  if (session) {
+    const cls = findClass(session.classId)
+    const st = cls && cls.students.find((s) => s.id === session.studentId)
+    if (st) return `\u{1F393} ${st.prenom} ${st.nom}`
+  }
+  return '\u{1F464} Connexion'
+}
 
 export function HomeView(host, actions) {
   const root = el('div', { class: 'home-view' })
@@ -13,6 +25,13 @@ export function HomeView(host, actions) {
     el('h1', { class: 'home-title' }, ['GEO CARTE']),
     el('p', { class: 'home-tagline' }, ['Créer des cartes. Comprendre les territoires.']),
   ])
+
+  const roleChip = el('button', {
+    class: 'home-role-chip',
+    type: 'button',
+    title: 'Profil',
+    onClick: () => actions.onProfile(),
+  }, [roleLabel()])
 
   const actionsRow = el('div', { class: 'home-actions' }, [
     el('button', { class: 'btn btn-primary big', type: 'button', onClick: () => actions.onNewMap() }, ['+ Nouvelle carte']),
@@ -30,8 +49,12 @@ export function HomeView(host, actions) {
   const mapsGrid = el('div', { class: 'maps-grid' })
   append(mapsSection, [mapsTitle, mapsGrid])
 
-  append(root, [hero, actionsRow, offline, mapsSection])
+  append(root, [hero, roleChip, actionsRow, offline, mapsSection])
   host.appendChild(root)
+
+  actions.refreshRole = () => {
+    roleChip.textContent = roleLabel()
+  }
 
   function scrollToMaps() {
     mapsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })

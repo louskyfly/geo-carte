@@ -40,7 +40,7 @@ export function BasemapSheet(host, actions) {
     const opts = el('div', { class: 'basemap-opts' })
     append(opts, toggle('Noms des pays', doc.base.showLabels !== false, (v) => setBase('showLabels', v)))
     append(opts, toggle('Frontières', doc.base.showBorders !== false, (v) => setBase('showBorders', v)))
-    append(opts, toggle('Carte muette (aucune étiquette ni frontière)', doc.base.showLabels === false && doc.base.showBorders === false, (v) => {
+    append(opts, toggle('Carte vierge (aucune étiquette ni frontière)', doc.base.showLabels === false && doc.base.showBorders === false, (v) => {
       setBase('showLabels', !v)
       setBase('showBorders', !v)
     }))

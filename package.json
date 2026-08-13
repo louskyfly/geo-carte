@@ -13,7 +13,8 @@
     "data:check": "node scripts/check-data.mjs"
   },
   "dependencies": {
-    "ol": "^10.6.0"
+    "ol": "^10.6.0",
+    "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
     "fake-indexeddb": "^6.0.0",

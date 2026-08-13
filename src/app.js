@@ -1,6 +1,7 @@
 import { HomeView } from './components/HomeView.js'
 import { EditorView } from './components/EditorView.js'
 import { PresentationView } from './components/PresentationView.js'
+import { initClassFlow } from './components/ClassFlow.js'
 import { store } from './state/store.js'
 import { createMap, getMap } from './storage/StorageService.js'
 import { createMapDoc } from './models/mapModel.js'
@@ -18,6 +19,8 @@ let editorView = null
 let presentationView = null
 let initialized = false
 
+const classFlow = initClassFlow({ overlayRoot })
+
 presentationView = PresentationView(overlayRoot, {
   get engine() { return window.__gcEngine || null },
   onExit() {},
@@ -27,6 +30,7 @@ export async function init() {
   if (initialized) return
   initialized = true
   renderHome()
+  classFlow.onArrival()
 }
 
 async function ensureMapStored(doc) {
@@ -41,6 +45,7 @@ function renderHome() {
     onOpenMap: (map) => renderEditor(map),
     onTemplates: openTemplates,
     onImportFile: importMapFile,
+    onProfile: () => classFlow.openRoleGate(),
   })
 }
 

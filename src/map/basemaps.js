@@ -36,6 +36,11 @@ const TILES = {
     maxZoom: 13,
     attribution: '© Esri',
   },
+  relief: {
+    url: (z, x, y) => `https://a.tile.opentopomap.org/${z}/${x}/${y}.png`,
+    maxZoom: 17,
+    attribution: `© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)`,
+  },
   light: {
     url: (z, x, y) => `https://basemaps.cartocdn.com/light_all/${z}/${x}/${y}.png`,
     maxZoom: 19,
@@ -51,16 +56,15 @@ const TILES = {
 export const BASEMAPS = [
   { id: 'political', label: 'Politique', icon: '\u{1F3F3}\uFE0F', desc: 'Pays colorés, frontières et noms' },
   { id: 'physical', label: 'Physique', icon: '\u{1F33F}', desc: 'Relief du terrain, rivières et lacs' },
-  { id: 'relief', label: 'Relief', icon: '\u26F0\uFE0F', desc: 'Montagnes et massifs' },
+  { id: 'relief', label: 'Relief topographique', icon: '\u{1F5FB}', desc: 'Relief avec couleurs selon l\'altitude', tile: true },
   { id: 'osm', label: 'OpenStreetMap', icon: '\u{1F5FA}\uFE0F', desc: 'Carte routière interactive', tiles: TILES.osm },
   { id: 'satellite', label: 'Satellite', icon: '\u{1F6F0}\uFE0F', desc: 'Imagerie satellite du monde', tiles: TILES.satellite },
   { id: 'topo', label: 'Topographique', icon: '\u{1F3D4}\uFE0F', desc: 'Carte topographique détaillée', tiles: TILES.topo },
   { id: 'shaded', label: 'Relief ombré', icon: '\u{1F304}', desc: 'Relief du monde en 3D ombrée', tiles: TILES.shaded },
   { id: 'light', label: 'Carte claire', icon: '\u{1F324}\uFE0F', desc: 'Fond épuré, idéal pour les croquis', tiles: TILES.light },
   { id: 'voyager', label: 'Voyager', icon: '\u{1F9ED}', desc: 'Carte colorée avec détails', tiles: TILES.voyager },
-  { id: 'muette', label: 'Carte muette', icon: '\u{1F9FF}', desc: 'Fond neutre, idéal pour les élèves' },
+  { id: 'muette', label: 'Carte vierge', icon: '\u{1F9FF}', desc: 'Fond neutre, idéal pour les élèves' },
   { id: 'custom', label: 'Personnalisé', icon: '\u{1F5BC}\uFE0F', desc: 'Image locale géoréférencée' },
-  { id: 'none', label: 'Aucun fond', icon: '\u2B1C', desc: 'Fond vide' },
 ]
 
 const MUTED = [

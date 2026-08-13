@@ -1058,3 +1058,184 @@ input, select, textarea { font-family: inherit; }
   .home-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; }
   .tools-host { right: 8px; }
 }
+
+/* ============ Rôles (Prof / Élève) ============ */
+.home-role-chip {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--card);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s var(--ease);
+}
+.home-role-chip:active { transform: scale(0.96); }
+
+.role-pick { display: flex; flex-direction: column; gap: 12px; }
+.role-intro { margin: 0 0 4px; font-size: 14px; color: var(--ink-2); }
+.role-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--card-solid);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease), border-color 0.15s;
+}
+.role-btn:active { transform: scale(0.97); }
+.role-btn:hover { border-color: var(--accent); }
+.role-btn-icon { font-size: 30px; }
+.role-btn-title { font-size: 16px; font-weight: 700; display: block; }
+.role-btn-sub { font-size: 12.5px; color: var(--ink-2); display: block; margin-top: 2px; }
+
+.form-stack { display: flex; flex-direction: column; gap: 14px; }
+.form-row { display: flex; gap: 10px; }
+.form-row .form-field { flex: 1; }
+.form-error { font-size: 13px; color: var(--danger); font-weight: 600; min-height: 18px; }
+.field-hint { margin: 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
+.field-static {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.code-input { font-size: 22px; letter-spacing: 10px; text-align: center; font-weight: 700; }
+
+/* ============ Profil élève ============ */
+.profile-stack { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.profile-avatar { font-size: 48px; }
+.profile-name { font-size: 20px; font-weight: 800; }
+.profile-class { font-size: 14px; color: var(--ink-2); }
+.profile-code-label { margin-top: 12px; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.profile-code {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.12), rgba(94, 92, 230, 0.12));
+  border: 1px dashed var(--accent);
+}
+
+/* ============ QR code ============ */
+.qr-box {
+  display: flex;
+  justify-content: center;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--card-solid);
+  border: 1px solid var(--hairline);
+}
+.qr-box svg { width: 200px; height: 200px; display: block; }
+.qr-link-row { display: flex; gap: 8px; }
+.qr-link { flex: 1; font-size: 12.5px; }
+
+/* ============ Espace Prof ============ */
+.teacher-dashboard {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--bg-grad-a);
+  background-image: radial-gradient(120% 90% at 10% 0%, var(--bg-grad-a), var(--bg-grad-b));
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  -webkit-overflow-scrolling: touch;
+}
+.teacher-dashboard.open { opacity: 1; transform: none; }
+.td-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: var(--blur-strong);
+  -webkit-backdrop-filter: var(--blur-strong);
+  border-bottom: 1px solid var(--hairline);
+}
+.td-title { font-size: 22px; font-weight: 800; }
+.td-sub { font-size: 13px; color: var(--ink-2); }
+.td-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: var(--card-solid);
+  font-size: 16px;
+}
+.td-body { max-width: 760px; margin: 0 auto; padding: 20px 22px 60px; }
+.td-create { margin-bottom: 18px; }
+.td-empty { color: var(--ink-2); font-size: 14px; padding: 24px 0; }
+.td-classes { display: flex; flex-direction: column; gap: 14px; }
+.td-class {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--card);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  overflow: hidden;
+}
+.td-class-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+}
+.td-class-name { font-size: 17px; font-weight: 800; }
+.td-class-meta { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+.td-class-actions { display: flex; gap: 8px; }
+.td-class-actions .btn { white-space: nowrap; }
+.td-students { border-top: 1px solid var(--hairline); background: rgba(255, 255, 255, 0.45); }
+.td-students-empty { padding: 14px 16px; font-size: 13px; color: var(--ink-3); }
+.td-student {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+.td-student:last-child { border-bottom: none; }
+.td-student-name { flex: 1; font-size: 14.5px; font-weight: 600; }
+.td-student-code {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(10, 132, 255, 0.1);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.icon-btn.danger { color: var(--danger); }
+
+@media (max-width: 560px) {
+  .home-role-chip { top: 8px; right: 8px; }
+  .td-class-head { flex-direction: column; align-items: flex-start; }
+  .td-class-actions { width: 100%; }
+}
+
