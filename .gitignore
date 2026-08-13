@@ -5,3 +5,9 @@ dev-dist/
 .DS_Store
 .vscode/
 .idea/
+
+# autres projets présents dans le dossier de travail
+/Explore/
+/dji-neo2/
+/dojo-fudoshin/
+/photomap/
