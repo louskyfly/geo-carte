@@ -1,0 +1,41 @@
+{
+  "nom": "Dojo Fudoshin",
+  "slogan": "Karaté Contact & Yoseikan Budo à Marsillargues",
+  "description": "Notre association existe depuis 23 ans et nous pratiquons le Karaté Contact ainsi que le Yoseikan Budo.",
+  "presentation": {
+    "titre": "Fudoshin — Esprit Imperturbable",
+    "texte": "En Japonais, Fudoshin signifie \"esprit imperturbable\". C'est « un état mental qu'aucun élément extérieur ne peut venir troubler. C'est le calme intérieur qui permet de faire face, dans l'instant, à n'importe quelle situation. »",
+    "source": "Encyclopédie des arts martiaux, Gabrielle et Roland Habersetzer"
+  },
+  "signification": {
+    "fudo": "Stabilité, équilibre, force et concentration des énergies",
+    "shin": "Esprit"
+  },
+  "lieu": {
+    "titre": "Site d'entraînement",
+    "adresse": "Dojo situé boulevard de la République 34590 Marsillargues"
+  },
+  "affiliations": [
+    { "nom": "Préfecture de l'Hérault", "numero": "W343008141" },
+    { "nom": "DDCS Jeunesse, Sport et Éducation populaire", "numero": "03414ET0088" },
+    { "nom": "Fédération Française de Karaté", "numero": "340699" }
+  ],
+  "disciplines": [
+    {
+      "nom": "Karaté Contact",
+      "description": "Art martial traditionnel mettant en avant la puissance, la précision et le contrôle.",
+      "image": "assets/images/nos disciplines/affiche karate.jpg"
+    },
+    {
+      "nom": "Yoseikan Budo",
+      "description": "Art martial complet alliant karaté, judo, aïkido et armes traditionnelles.",
+      "image": "assets/images/nos disciplines/affiche yoseikan.jpg"
+    }
+  ],
+  "statistiques": [
+    { "valeur": 23, "suffixe": " ans", "label": "D'existence" },
+    { "valeur": 4, "suffixe": "", "label": "Enseignants qualifiés" },
+    { "valeur": 2, "suffixe": "", "label": "Disciplines" },
+    { "valeur": 3, "suffixe": "", "label": "Affiliations officielles" }
+  ]
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Dojo Fudoshin</title>
+  <meta name="description" content="Contactez le Dojo Fudoshin. Facebook, email et téléphone.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .contact-hero {
+      text-align: center;
+      padding: var(--spacing-16) 0 var(--spacing-12);
+    }
+    .contact-hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: -0.02em;
+      margin-bottom: var(--spacing-4);
+    }
+    .contact-hero p {
+      font-size: var(--font-size-lg);
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: var(--line-height-relaxed);
+    }
+
+    .contact-methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-8);
+      max-width: 1000px;
+      margin: 0 auto var(--spacing-16);
+    }
+    .contact-method {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-2xl);
+      padding: var(--spacing-10) var(--spacing-8);
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .contact-method:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--color-accent);
+    }
+    .contact-method-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-xl);
+      background: rgba(139, 26, 43, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-6);
+      font-size: 1.8rem;
+    }
+    .contact-method h3 {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-2);
+    }
+    .contact-method p {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      line-height: var(--line-height-relaxed);
+    }
+    .contact-method .contact-detail {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-accent);
+      margin-top: var(--spacing-3);
+    }
+
+    .contact-map-section {
+      padding-bottom: var(--spacing-16);
+    }
+    .contact-map-section .map-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      height: 450px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-methods { grid-template-columns: 1fr; max-width: 400px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header"><div class="header-inner"><a href="../index.html" class="logo"><img src="../assets/images/logo club.jfif" alt="Dojo Fudoshin" class="logo-img"><span>Fudoshin</span></a><nav class="nav-desktop"><a href="../index.html" class="nav-link">Accueil</a><a href="club.html" class="nav-link">Club</a><a href="enseignants.html" class="nav-link">Enseignants</a><a href="dojo.html" class="nav-link">Dojo</a><a href="horaires-tarifs.html" class="nav-link">Horaires</a><a href="palmares.html" class="nav-link">Palmarès</a><a href="photos.html" class="nav-link">Photos</a><a href="actualite.html" class="nav-link">Actualités</a><a href="informations.html" class="nav-link">Informations</a><a href="contact.html" class="nav-link active">Contact</a></nav><div style="display:flex;align-items:center;gap:0.5rem"><button class="theme-toggle">🌙</button><a href="inscription.html" class="nav-cta"><span class="btn btn-sm">S'inscrire</span></a></div><button class="mobile-toggle"><div class="hamburger"><span></span><span></span><span></span></div></button></div></header>
+  <div class="mobile-menu"><a href="../index.html" class="mobile-nav-link">Accueil</a><a href="club.html" class="mobile-nav-link">Club</a><a href="enseignants.html" class="mobile-nav-link">Enseignants</a><a href="dojo.html" class="mobile-nav-link">Dojo</a><a href="horaires-tarifs.html" class="mobile-nav-link">Horaires & Tarifs</a><a href="palmares.html" class="mobile-nav-link">Palmarès</a><a href="photos.html" class="mobile-nav-link">Photos</a><a href="contact.html" class="mobile-nav-link">Contact</a><a href="actualite.html" class="mobile-nav-link">Actualités</a><a href="informations.html" class="mobile-nav-link">Informations</a><a href="inscription.html" class="btn btn-accent">S'inscrire</a><button class="mobile-theme-toggle">🌙</button></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-hero">
+        <h1>Contact</h1>
+        <p id="contact-desc">Pour de plus amples informations vous pouvez nous contacter.</p>
+      </div>
+
+      <div class="contact-methods" id="contact-methods">
+        <a href="#" class="contact-method" id="method-facebook" target="_blank" rel="noopener">
+          <div class="contact-method-icon">f</div>
+          <h3>Facebook</h3>
+          <p>Cliquer pour accéder à la page Facebook</p>
+        </a>
+        <a href="mailto:dojofudoshin@free.fr" class="contact-method" id="method-email">
+          <div class="contact-method-icon">✉</div>
+          <h3>Par Mail</h3>
+          <p class="contact-detail" id="contact-email">dojofudoshin@free.fr</p>
+        </a>
+        <a href="tel:0608501781" class="contact-method" id="method-phone">
+          <div class="contact-method-icon">📞</div>
+          <h3>Par Téléphone</h3>
+          <p style="color:var(--text-secondary);margin-bottom:var(--spacing-1)">Yannick</p>
+          <p class="contact-detail" id="contact-phone">06.08.50.17.81</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-map-section" style="background:var(--bg-secondary)">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-label">Localisation</span>
+        <h2 class="section-title">Comment nous trouver</h2>
+        <p class="section-subtitle" style="margin:var(--spacing-4) auto 0">Boulevard de la République, 34590 Marsillargues</p>
+      </div>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.5!2d4.17448!3d43.66424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLDsDM5JzUxLjIiTiA0wrAxMCc0OC4xIkU!5e0!3m2!1sfr!2sfr!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 Dojo Fudoshin. Tous droits réservés.</p></div></div></footer>
+  <button class="back-to-top" aria-label="Retour en haut">↑</button>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/animations.js"></script>
+  <script>
+    async function loadContactPage() {
+      const d = await DataLoader.load('contact.json');
+      if (!d) return;
+      if (d.description) document.getElementById('contact-desc').textContent = d.description;
+      if (d.facebook_url) document.getElementById('method-facebook').href = d.facebook_url;
+      if (d.email) {
+        document.getElementById('contact-email').textContent = d.email;
+        document.getElementById('method-email').href = 'mailto:' + d.email;
+      }
+      if (d.telephone) {
+        document.getElementById('contact-phone').textContent = d.telephone;
+        document.getElementById('method-phone').href = 'tel:' + d.telephone.replace(/\./g, '');
+      }
+      if (d.map) {
+        const iframe = document.querySelector('.map-container iframe');
+        iframe.src = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.5!2d${d.map.lng}!3d${d.map.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z${d.map.lat}°N+${d.map.lng}°E!5e0!3m2!1sfr!2sfr!4v1`;
+      }
+    }
+    loadContactPage();
+  </script>
+</body>
+</html>

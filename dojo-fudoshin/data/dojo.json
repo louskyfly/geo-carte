@@ -1,0 +1,52 @@
+{
+  "titre": "Le Dojo",
+  "description": "Découvrez nos installations à Marsillargues.",
+  "presentation": "Notre dojo est bien plus qu'un simple lieu d'entraînement. C'est un espace pensé pour la concentration, le respect et l'excellence. Chaque détail a été pensé pour offrir les meilleures conditions de pratique.",
+  "localisation": {
+    "adresse": "Boulevard de la République, 34590 Marsillargues",
+    "ville": "Marsillargues",
+    "code_postal": "34590",
+    "description": "Dojo de la République, situé au centre de Marsillargues, à proximité de la plaine des sports.",
+    "acces": [
+      "Parking à proximité",
+      "À proximité de Lunel"
+    ]
+  },
+  "equipements": [
+    {
+      "nom": "Dojo principal",
+      "description": "Espace d'entraînement avec sol Tatami professionnel",
+      "icon": "dojo"
+    },
+    {
+      "nom": "Du matériel de qualité professionnelle",
+      "description": "Équipements haut de gamme pour votre progression",
+      "icon": "materiel"
+    },
+    {
+      "nom": "Des enseignants qualifiés et à l'écoute",
+      "description": "Une équipe pédagogique passionnée et disponible",
+      "icon": "enseignants"
+    },
+    {
+      "nom": "Vestiaires",
+      "description": "Vestiaires avec douches",
+      "icon": "vestiaires"
+    }
+  ],
+  "photos": [
+    {
+      "src": "assets/images/photo_club/dojo exterieur.jpg",
+      "alt": "Dojo extérieur"
+    },
+    {
+      "src": "assets/images/photo_club/dojho interieur.jpg",
+      "alt": "Dojo intérieur"
+    }
+  ],
+  "google_maps": {
+    "lat": 43.66424,
+    "lng": 4.17448,
+    "zoom": 15
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "titre": "Horaires & Tarifs",
+  "description": "Trouvez le créneau qui vous convient et découvrez nos tarifs adaptés à tous.",
+  "horaires": [
+    {
+      "cours": "Enfants (5-8 ans)",
+      "jour": "Mercredi",
+      "heure_debut": "17:30",
+      "heure_fin": "18:30",
+      "niveau": "Tous niveaux",
+      "lieu": "Dojo de la République - Marsillargues"
+    },
+    {
+      "cours": "Enfants (8-14 ans)",
+      "jour": "Mercredi",
+      "heure_debut": "18:30",
+      "heure_fin": "19:30",
+      "niveau": "Tous niveaux",
+      "lieu": "Dojo de la République - Marsillargues"
+    },
+    {
+      "cours": "Enfants (8-14 ans)",
+      "jour": "Vendredi",
+      "heure_debut": "18:30",
+      "heure_fin": "19:30",
+      "niveau": "Tous niveaux",
+      "lieu": "Dojo de la République - Marsillargues"
+    },
+    {
+      "cours": "Ados - Adultes (+ de 14 ans)",
+      "jour": "Mercredi",
+      "heure_debut": "19:30",
+      "heure_fin": "21:00",
+      "niveau": "Tous niveaux",
+      "lieu": "Dojo de la République - Marsillargues"
+    },
+    {
+      "cours": "Cardio Training",
+      "jour": "Vendredi",
+      "heure_debut": "19:30",
+      "heure_fin": "21:00",
+      "niveau": "Tous niveaux",
+      "lieu": "Dojo de la République - Marsillargues"
+    }
+  ],
+  "tarifs": [
+    {
+      "categorie": "Enfants (5-8 ans)",
+      "tarif_annuel": 200,
+      "description": "Cours hebdomadaires",
+      "inclus": ["Participation aux entraînements", "Examen de ceinture"]
+    },
+    {
+      "categorie": "Enfants (8-14 ans)",
+      "tarif_annuel": 250,
+      "description": "Cours mercredi et vendredi",
+      "inclus": ["Participation aux entraînements", "Examen de ceinture"]
+    },
+    {
+      "categorie": "Ados - Adultes (+14 ans)",
+      "tarif_annuel": 300,
+      "description": "Cours mercredi et vendredi",
+      "inclus": ["Participation aux entraînements", "Examen de ceinture"]
+    }
+  ],
+  "notes": [
+    "Saison 2025-2026.",
+    "Reprise des cours : Mercredi 10 Septembre 2025.",
+    "Seuls les adhérents avec un dossier d'inscription à jour pourront débuter les cours.",
+    "Cours d'essai : se munir d'une attestation d'assurance (responsabilité civile). Pour les mineurs, un responsable légal doit être présent lors du premier cours.",
+    "Un questionnaire de santé est à remplir (remplace le certificat médical)."
+  ]
+}

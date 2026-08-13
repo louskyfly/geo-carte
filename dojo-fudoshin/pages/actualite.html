@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actualités - Dojo Fudoshin</title>
+  <meta name="description" content="Les actualités et articles du Dojo Fudoshin.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="header"><div class="header-inner"><a href="../index.html" class="logo"><img src="../assets/images/logo club.jfif" alt="Dojo Fudoshin" class="logo-img"><span>Fudoshin</span></a><nav class="nav-desktop"><a href="../index.html" class="nav-link">Accueil</a><a href="club.html" class="nav-link">Club</a><a href="enseignants.html" class="nav-link">Enseignants</a><a href="dojo.html" class="nav-link">Dojo</a><a href="horaires-tarifs.html" class="nav-link">Horaires</a><a href="palmares.html" class="nav-link">Palmarès</a><a href="photos.html" class="nav-link">Photos</a><a href="actualite.html" class="nav-link active">Actualités</a><a href="informations.html" class="nav-link">Informations</a><a href="contact.html" class="nav-link">Contact</a></nav><div style="display:flex;align-items:center;gap:0.5rem"><button class="theme-toggle">🌙</button><a href="inscription.html" class="nav-cta"><span class="btn btn-sm">S'inscrire</span></a></div><button class="mobile-toggle"><div class="hamburger"><span></span><span></span><span></span></div></button></div></header>
+  <div class="mobile-menu"><a href="../index.html" class="mobile-nav-link">Accueil</a><a href="club.html" class="mobile-nav-link">Club</a><a href="enseignants.html" class="mobile-nav-link">Enseignants</a><a href="dojo.html" class="mobile-nav-link">Dojo</a><a href="horaires-tarifs.html" class="mobile-nav-link">Horaires & Tarifs</a><a href="palmares.html" class="mobile-nav-link">Palmarès</a><a href="photos.html" class="mobile-nav-link">Photos</a><a href="actualite.html" class="mobile-nav-link">Actualités</a><a href="informations.html" class="mobile-nav-link">Informations</a><a href="contact.html" class="mobile-nav-link">Contact</a><a href="inscription.html" class="btn btn-accent">S'inscrire</a><button class="mobile-theme-toggle">🌙</button></div>
+
+  <div class="page-header"><div class="container"><h1>Actualités</h1><p id="actualite-desc">Retrouvez les actualités et articles du Dojo Fudoshin.</p></div></div>
+
+  <section class="section" id="actualite-section">
+    <div class="container">
+      <div class="articles-grid"></div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 Dojo Fudoshin. Tous droits réservés.</p></div></div></footer>
+  <button class="back-to-top" aria-label="Retour en haut">↑</button>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/gallery.js"></script>
+  <script>
+    async function loadActualitePage() {
+      const d = await DataLoader.load('actualite.json');
+      if (!d) return;
+      if (d.description) document.getElementById('actualite-desc').textContent = d.description;
+      new ActualiteGrid('actualite-section');
+    }
+    loadActualitePage();
+  </script>
+</body>
+</html>

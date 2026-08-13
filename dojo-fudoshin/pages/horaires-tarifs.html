@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horaires & Tarifs - Dojo Fudoshin</title>
+  <meta name="description" content="Consultez les horaires des cours et les tarifs du Dojo Fudoshin.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="header"><div class="header-inner"><a href="../index.html" class="logo"><img src="../assets/images/logo club.jfif" alt="Dojo Fudoshin" class="logo-img"><span>Fudoshin</span></a><nav class="nav-desktop"><a href="../index.html" class="nav-link">Accueil</a><a href="club.html" class="nav-link">Club</a><a href="enseignants.html" class="nav-link">Enseignants</a><a href="dojo.html" class="nav-link">Dojo</a><a href="horaires-tarifs.html" class="nav-link active">Horaires</a><a href="palmares.html" class="nav-link">Palmarès</a><a href="photos.html" class="nav-link">Photos</a><a href="contact.html" class="nav-link">Contact</a><a href="actualite.html" class="nav-link">Actualités</a><a href="informations.html" class="nav-link">Informations</a></nav><div style="display:flex;align-items:center;gap:0.5rem"><button class="theme-toggle">🌙</button><a href="inscription.html" class="nav-cta"><span class="btn btn-sm">S'inscrire</span></a></div><button class="mobile-toggle"><div class="hamburger"><span></span><span></span><span></span></div></button></div></header>
+  <div class="mobile-menu"><a href="../index.html" class="mobile-nav-link">Accueil</a><a href="club.html" class="mobile-nav-link">Club</a><a href="enseignants.html" class="mobile-nav-link">Enseignants</a><a href="dojo.html" class="mobile-nav-link">Dojo</a><a href="horaires-tarifs.html" class="mobile-nav-link">Horaires & Tarifs</a><a href="palmares.html" class="mobile-nav-link">Palmarès</a><a href="photos.html" class="mobile-nav-link">Photos</a><a href="contact.html" class="mobile-nav-link">Contact</a><a href="actualite.html" class="mobile-nav-link">Actualités</a><a href="informations.html" class="mobile-nav-link">Informations</a><a href="inscription.html" class="btn btn-accent">S'inscrire</a><button class="mobile-theme-toggle">🌙</button></div>
+
+  <div class="page-header"><div class="container"><h1>Horaires & Tarifs</h1><p id="horaires-desc">Trouvez le créneau qui vous convient et découvrez nos tarifs adaptés à tous.</p></div></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Emploi du temps</span>
+        <h2 class="section-title">Nos cours de la semaine</h2>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Cours</th><th>Jour</th><th>Horaires</th><th>Niveau</th><th>Lieu</th></tr></thead>
+          <tbody id="horaires-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg-secondary)">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-label">Tarifs</span>
+        <h2 class="section-title">Nos formules</h2>
+      </div>
+      <div class="grid-3" id="tarifs-grid" style="max-width:1000px;margin:0 auto"></div>
+      <div id="horaires-notes" style="margin-top:var(--spacing-10);max-width:700px;margin-left:auto;margin-right:auto"></div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 Dojo Fudoshin. Tous droits réservés.</p></div></div></footer>
+  <button class="back-to-top" aria-label="Retour en haut">↑</button>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/animations.js"></script>
+  <script>
+    async function loadHorairesPage() {
+      const d = await DataLoader.load('horaires.json');
+      if (!d) return;
+      if (d.description) document.getElementById('horaires-desc').textContent = d.description;
+      if (d.horaires) {
+        document.getElementById('horaires-tbody').innerHTML = d.horaires.map(h => `
+          <tr><td style="font-weight:500">${h.cours}</td><td>${h.jour}</td><td>${h.heure_debut} - ${h.heure_fin}</td><td><span class="badge">${h.niveau}</span></td><td style="color:var(--text-tertiary)">${h.lieu}</td></tr>
+        `).join('');
+      }
+      if (d.tarifs) {
+        document.getElementById('tarifs-grid').innerHTML = d.tarifs.map(t => `
+          <div class="card" style="text-align:center">
+            <div class="card-body">
+              <h3 style="margin-bottom:var(--spacing-2)">${t.categorie}</h3>
+              <div style="font-size:var(--font-size-4xl);font-weight:700;color:var(--color-accent);margin-bottom:var(--spacing-4)">${t.tarif_annuel}€<span style="font-size:var(--font-size-sm);color:var(--text-tertiary);font-weight:400">/an</span></div>
+              <p style="font-size:var(--font-size-sm);color:var(--text-secondary);margin-bottom:var(--spacing-6)">${t.description}</p>
+              ${t.inclus ? `<div style="text-align:left;display:flex;flex-direction:column;gap:var(--spacing-2)">${t.inclus.map(i => `<div style="display:flex;gap:0.5rem;font-size:var(--font-size-sm)"><span style="color:var(--color-accent)">✓</span> ${i}</div>`).join('')}</div>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+      if (d.notes) {
+        document.getElementById('horaires-notes').innerHTML = `<div style="padding:var(--spacing-6);background:var(--bg-primary);border-radius:var(--radius-xl);border:1px solid var(--border-color)"><h4 style="margin-bottom:var(--spacing-3)">Notes importantes</h4>${d.notes.map(n => `<p style="font-size:var(--font-size-sm);color:var(--text-secondary);padding:var(--spacing-2) 0">• ${n}</p>`).join('')}</div>`;
+      }
+    }
+    loadHorairesPage();
+  </script>
+</body>
+</html>

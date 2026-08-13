@@ -1,0 +1,26 @@
+{
+  "name": "geo-carte",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Geo Carte - Créer des cartes. Comprendre les territoires. Application cartographique pédagogique 100% hors ligne.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "data:check": "node scripts/check-data.mjs"
+  },
+  "dependencies": {
+    "ol": "^10.6.0"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.0.0",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^25.5.0",
+    "vite": "^6.0.0",
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^2.1.0"
+  }
+}

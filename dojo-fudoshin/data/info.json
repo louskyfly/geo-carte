@@ -1,0 +1,39 @@
+{
+  "titre": "Informations",
+  "description": "Tout savoir sur le Dojo Fudoshin",
+  "sections": [
+    {
+      "id": "presentation",
+      "titre": "Présentation",
+      "contenu": "Le Dojo Fudoshin est un club de karaté fondé sur les principes traditionnels de l'art martial japonais. Notre nom signifie \"esprit imperturbable\", une philosophie que nous transmettons à chacun de nos pratiquants. Que vous soyez débutant ou confirmé, enfant ou adulte, notre dojo vous offre un environnement d'apprentissage sécurisé, bienveillant et exigeant."
+    },
+    {
+      "id": "mission",
+      "titre": "Notre Mission",
+      "contenu": "Notre mission est double : enseigner le karaté dans sa forme la plus authentique, et forger le caractère de nos pratiquants. Nous croyons que les arts martiaux sont un vecteur puissant de développement personnel. Chaque cours est une leçon de vie : persévérance, respect, humilité et courage."
+    },
+    {
+      "id": "approche",
+      "titre": "Notre Approche",
+      "contenu": "Nous adoptons une approche pédagogique progressive et adaptée à chaque âge et chaque niveau. Nos enseignants qualifiés utilisent des méthodes modernes tout en respectant la tradition. La transmission orale et physique reste au cœur de notre enseignement, complétée par des outils modernes pour optimiser l'apprentissage."
+    },
+    {
+      "id": "installations",
+      "titre": "Nos Installations",
+      "contenu": "Notre dojo de 200m² est équipé pour accueillir tous les types d'entraînements. Sol dédié aux arts martiaux, miroirs, vestiaires modernes et espaces de relaxation. Nous avons pensé chaque détail pour offrir les meilleures conditions d'entraînement."
+    },
+    {
+      "id": "engagement",
+      "titre": "Notre Engagement",
+      "contenu": "Nous nous engageons à maintenir des standards élevés d'enseignement, de sécurité et de bienveillance. Chaque membre de l'équipe pédagogique suit des formations continues pour rester à la pointe de la pédagogie sportive. Votre progression est notre fierté."
+    }
+  ],
+  "objectifs": [
+    "Transmettre les valeurs traditionnelles du karaté",
+    "Développer la confiance en soi et la discipline",
+    "Préparer aux examinations et compétitions",
+    "Créer une communauté solide et bienveillante",
+    "Offrir un encadrement par des experts qualifiés",
+    "Rendre le karaté accessible à tous"
+  ]
+}
