@@ -83,6 +83,7 @@ export function BasemapSheet(host, actions) {
     store.beginChange('basemap-' + id)
     store.doc.basemap = { id }
     store.endChange('basemap')
+    close()
   }
 
   function open() {
