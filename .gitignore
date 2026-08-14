@@ -6,6 +6,9 @@ dev-dist/
 .vscode/
 .idea/
 
+# données persistées du relais Gun
+server/data/
+
 # autres projets présents dans le dossier de travail
 /Explore/
 /dji-neo2/

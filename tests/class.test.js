@@ -35,6 +35,14 @@ describe('ClassService — classes', () => {
     expect(createClass('   ').error).toMatch(/nom/i)
   })
 
+  it('crée une classe avec un id imposé (miroir local côté élève)', () => {
+    const { class: cls } = createClass('6ème A', 'cls_miroir_1')
+    expect(cls.id).toBe('cls_miroir_1')
+    expect(findClass('cls_miroir_1').name).toBe('6ème A')
+    const { class: autre } = createClass('6ème B')
+    expect(autre.id).not.toBe('cls_miroir_1')
+  })
+
   it('renomme et supprime une classe', () => {
     const { class: cls } = createClass('A')
     renameClass(cls.id, 'B')

@@ -3,6 +3,8 @@ import { openDialog, confirmDialog, promptDialog, toast } from '../ui/dialog.js'
 import { showMenu } from '../ui/menu.js'
 import { bus } from '../state/events.js'
 import { qrSvg } from '../class/qr.js'
+import { sync } from '../class/SyncService.js'
+import { mergeStudents } from '../class/ClassMerge.js'
 import {
   TEACHER_CODE,
   getRole,
@@ -110,6 +112,7 @@ export function initClassFlow({ overlayRoot }) {
             const classId = select ? select.value : fixedClassId
             const res = addStudent(classId, { nom: nom.value, prenom: prenom.value, code: code.value })
             if (res.error) { err.textContent = res.error; return }
+            sync.pushStudent(classId, res.student)
             finish({ ...res.student, classId })
             api.close('ok')
           } }, [submitLabel]),
@@ -144,7 +147,20 @@ export function initClassFlow({ overlayRoot }) {
   }
 
   // ---------- Inscription élève ----------
+  async function ensureLocalClass(classId) {
+    if (findClass(classId)) return
+    createClass('Ma classe', classId)
+    bus.emit('classes:changed', {})
+    sync.getClassMeta(classId).then((meta) => {
+      if (meta && meta.name) {
+        renameClass(classId, meta.name)
+        bus.emit('classes:changed', {})
+      }
+    })
+  }
+
   async function openStudentRegistration({ classId } = {}) {
+    if (classId) await ensureLocalClass(classId)
     const result = await studentFormDialog({
       fixedClassId: classId,
       title: 'Créer mon compte élève',
@@ -171,12 +187,33 @@ export function initClassFlow({ overlayRoot }) {
   }
 
   // ---------- Espace prof ----------
+  const remoteStudents = new Map()
+  let subscriptions = []
+  let offClassesChanged = null
+  let offStatus = null
+
+  function unsubAll() {
+    subscriptions.forEach((un) => { try { un() } catch (e) { /* ignore */ } })
+    subscriptions = []
+    if (offClassesChanged) { offClassesChanged(); offClassesChanged = null }
+    if (offStatus) { offStatus(); offStatus = null }
+  }
+
+  function subscribeRemote(classId) {
+    const un = sync.subscribeStudents(classId, (map) => {
+      remoteStudents.set(classId, map)
+      bus.emit('classes:changed', {})
+    })
+    subscriptions.push(un)
+  }
+
   function openTeacherDashboard() {
     if (dashboard) return
     const overlay = el('div', { class: 'teacher-dashboard' })
     dashboard = overlay
     const onClose = () => {
       if (!dashboard) return
+      unsubAll()
       dashboard.classList.remove('open')
       setTimeout(() => {
         if (dashboard) { dashboard.remove(); dashboard = null }
@@ -186,24 +223,31 @@ export function initClassFlow({ overlayRoot }) {
       if (!dashboard) return
       clear(dashboard)
       const classes = loadClasses()
+      const online = sync.online
       append(dashboard, [
         el('div', { class: 'td-head' }, [
           el('div', {}, [
             el('div', { class: 'td-title' }, ['Espace Prof']),
             el('div', { class: 'td-sub' }, ['Crée tes classes et suis les comptes de tes élèves.']),
           ]),
+          el('div', { class: 'td-sync-status', title: 'Synchronisation entre appareils' }, [
+            el('span', { class: `td-sync-dot ${online ? 'on' : ''}` }),
+            online ? 'Synchro en ligne' : 'Hors ligne',
+          ]),
           el('button', { class: 'icon-btn td-close', type: 'button', 'aria-label': 'Fermer', onClick: onClose }, ['\u2715']),
         ]),
         el('div', { class: 'td-body' }, [
           el('button', { class: 'btn btn-primary td-create', type: 'button', onClick: onCreateClass }, ['+ Créer une classe']),
           classes.length
-            ? el('div', { class: 'td-classes' }, classes.map(classCard))
+            ? el('div', { class: 'td-classes' }, classes.map((cls) => classCard({ ...cls, students: mergeStudents(cls.students, remoteStudents.get(cls.id)) })))
             : el('div', { class: 'td-empty' }, ['Aucune classe pour le moment. Crée ta première classe pour générer un QR code.']),
         ]),
       ])
     }
     render()
-    bus.on('classes:changed', render)
+    offClassesChanged = bus.on('classes:changed', render)
+    offStatus = sync.onStatus(() => render())
+    for (const cls of loadClasses()) subscribeRemote(cls.id)
     append(overlayRoot, overlay)
     requestAnimationFrame(() => overlay.classList.add('open'))
   }
@@ -213,6 +257,8 @@ export function initClassFlow({ overlayRoot }) {
     if (!name) return
     const res = createClass(name)
     if (res.error) { toast(res.error, { kind: 'warn' }); return }
+    if (dashboard) subscribeRemote(res.class.id)
+    sync.pushClassMeta(res.class.id, { name: res.class.name, createdAt: res.class.createdAt })
     bus.emit('classes:changed', {})
   }
 
@@ -245,6 +291,7 @@ export function initClassFlow({ overlayRoot }) {
         const ok = await confirmDialog({ title: 'Retirer l\u2019\u00E9l\u00E8ve', message: `Retirer ${s.prenom} ${s.nom} de la classe ?` })
         if (!ok) return
         removeStudent(cls.id, s.id)
+        sync.removeStudent(cls.id, s.id)
         bus.emit('classes:changed', {})
       } }, ['\u2715']),
     ])
@@ -263,6 +310,7 @@ export function initClassFlow({ overlayRoot }) {
         const name = await promptDialog({ title: 'Renommer la classe', label: 'Nom', value: cls.name })
         if (!name) return
         renameClass(cls.id, name)
+        sync.pushClassMeta(cls.id, { name, createdAt: cls.createdAt })
         bus.emit('classes:changed', {})
       } },
       { separator: true },
@@ -270,6 +318,7 @@ export function initClassFlow({ overlayRoot }) {
         const ok = await confirmDialog({ title: 'Supprimer la classe', message: `Supprimer la classe \u00AB ${cls.name} \u00BB et tous ses \u00E9l\u00E8ves ?` })
         if (!ok) return
         deleteClass(cls.id)
+        sync.removeClass(cls.id)
         bus.emit('classes:changed', {})
       } },
     ]
@@ -287,7 +336,7 @@ export function initClassFlow({ overlayRoot }) {
     const box = el('div', { class: 'qr-box', html: qrSvg(link) })
     const content = el('div', { class: 'form-stack' }, [
       box,
-      el('p', { class: 'field-hint' }, ['L\u2019\u00E9l\u00E8ve scanne ce code avec l\u2019appareil photo de son t\u00E9l\u00E9phone, puis cr\u00E9e son compte.']),
+      el('p', { class: 'field-hint' }, ['L\u2019\u00E9l\u00E8ve scanne ce code avec l\u2019appareil photo de son t\u00E9l\u00E9phone, puis cr\u00E9e son compte. S\u2019il est connect\u00E9 \u00E0 Internet, son compte appara\u00EEt automatiquement dans ton espace prof.']),
       el('div', { class: 'qr-link-row' }, [linkInput, copyBtn]),
     ])
     openDialog({ title: `QR code \u2014 ${cls.name}`, content })

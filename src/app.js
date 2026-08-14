@@ -10,6 +10,7 @@ import { createMapFromGeoCarte } from './services/ImportService.js'
 import { BASEMAPS } from './map/basemaps.js'
 import { openDialog, confirmDialog, toast } from './ui/dialog.js'
 import { el, append, clear } from './ui/dom.js'
+import { sync } from './class/SyncService.js'
 
 const appRoot = document.getElementById('app')
 const overlayRoot = document.getElementById('overlay-root')
@@ -29,6 +30,7 @@ presentationView = PresentationView(overlayRoot, {
 export async function init() {
   if (initialized) return
   initialized = true
+  sync.init()
   renderHome()
   classFlow.onArrival()
 }

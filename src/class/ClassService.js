@@ -73,11 +73,11 @@ export function findClass(id) {
   return loadClasses().find((c) => c.id === id) || null
 }
 
-export function createClass(name) {
+export function createClass(name, id) {
   const clean = String(name || '').trim()
   if (!clean) return { error: 'Donne un nom à la classe' }
   const classes = loadClasses()
-  const cls = { id: uid('cls_'), name: clean, createdAt: Date.now(), students: [] }
+  const cls = { id: id || uid('cls_'), name: clean, createdAt: Date.now(), students: [] }
   classes.push(cls)
   saveClasses(classes)
   return { class: cls }

@@ -8,11 +8,14 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "relay": "node server/relay.mjs",
+    "serve": "npm run build && node server/relay.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "data:check": "node scripts/check-data.mjs"
   },
   "dependencies": {
+    "gun": "^0.2020.1241",
     "ol": "^10.6.0",
     "qrcode-generator": "^2.0.4"
   },
